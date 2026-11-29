@@ -43,7 +43,7 @@ def _connect():
         if os.name == "nt":
             key_path = os.path.normpath(key_path)
         
-        if os.isfile(key_path):
+        if os.path.isfile(key_path):
             passphrase = getattr(settings, "HPC_SSH_PASSPHRASE", None)
             try:
                 pkey = paramiko.Ed25519Key.from_private_key_file(key_path, password=passphrase)
