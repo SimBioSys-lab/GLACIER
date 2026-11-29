@@ -3,6 +3,8 @@
  * Provides example antibody and antigen files for demonstration purposes
  */
 
+const loadedExampleFiles = new WeakSet<File>()
+
 // Define the example file paths
 const VASCO_EXAMPLE_FILES = {
   antibody: '/examples/2B4C/antibody.pdb',
@@ -57,7 +59,9 @@ export async function loadVascoExampleFiles(): Promise<{
       fetchFileAsBlob(VASCO_EXAMPLE_FILES.antibody, 'antibody.pdb'),
       fetchFileAsBlob(VASCO_EXAMPLE_FILES.antigen, 'antigen.pdb')
     ])
-    
+    loadedExampleFiles.add(antibodyFile)
+    loadedExampleFiles.add(antigenFile)
+
     return {
       antibodyFile,
       antigenFile,
@@ -77,5 +81,5 @@ export async function loadVascoExampleFiles(): Promise<{
  */
 export function isVascoExampleData(antibodyFile: File | null, antigenFile: File | null): boolean {
   if (!antibodyFile || !antigenFile) return false
-  return antibodyFile.name === 'antibody.pdb' && antigenFile.name === 'antigen.pdb'
+  return loadedExampleFiles.has(antibodyFile) && loadedExampleFiles.has(antigenFile)
 }

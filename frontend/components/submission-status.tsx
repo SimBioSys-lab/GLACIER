@@ -1,5 +1,6 @@
 'use client'
 
+import Link from "next/link"
 import { CheckCircle, AlertCircle, X, Copy, Check } from 'lucide-react'
 import { useState } from 'react'
 
@@ -138,6 +139,9 @@ export function SubmissionStatus({
               Results URL is being generated... Please check your email for the link.
             </p>
           )}
+          <Link href="/documentation#results-glycoshield" className="mt-3 inline-block text-sm font-semibold text-[#523b8e] underline underline-offset-4">
+            How to read your results
+          </Link>
         </div>
         
         <div className="text-sm text-[#1A1A1A]/60 mt-4 italic">

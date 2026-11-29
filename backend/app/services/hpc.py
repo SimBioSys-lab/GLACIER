@@ -22,7 +22,7 @@ def _connect():
             key_path = os.path.normpath(key_path)
         
         # Only try to load key if the file actually exists
-        if os.isfile(key_path):
+        if os.path.isfile(key_path):
             passphrase = getattr(settings, "HPC_SSH_PASSPHRASE", None)
             try:
                 pkey = paramiko.Ed25519Key.from_private_key_file(key_path, password=passphrase)

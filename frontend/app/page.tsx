@@ -10,14 +10,10 @@ import CitationWidget from "@/components/citation/CitationWidget"
 import FreeAccessSection from "@/components/FreeAccessSection"
 
 export default function CicadaSimBioSysInterface() {
-  const scrollToCitation = () => {
-    document.getElementById('citation')?.scrollIntoView({ behavior: "smooth" })
-  }
-
   return (
     <div className="relative min-h-screen text-[#1A1A1A] font-sans">
       {/* Floating Header - Outside normal document flow */}
-      <Header onScrollToForm={scrollToCitation} />
+      <Header />
 
       {/* Main Content Container - Starts at viewport top */}
       <main className="relative">

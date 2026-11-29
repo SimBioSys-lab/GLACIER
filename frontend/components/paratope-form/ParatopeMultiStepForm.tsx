@@ -187,8 +187,9 @@ const ParatopeMultiStepForm = forwardRef<HTMLDivElement, ParatopeMultiStepFormPr
                   <Button
                     type="button"
                     variant="outline"
+                    aria-label="Previous: upload files"
                     onClick={prevStep}
-                    disabled={currentStep === 1}
+                    disabled={currentStep === 1 || isSubmitting}
                     className="flex items-center gap-2"
                   >
                     <ChevronLeft className="w-4 h-4" />

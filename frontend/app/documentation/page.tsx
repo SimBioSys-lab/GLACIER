@@ -5,6 +5,8 @@ import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
+import ExampleResultsLink from "@/components/example-results/ExampleResultsLink"
+import { EXAMPLE_RESULTS, type ExampleResultId } from "@/services/exampleResults"
 import SimplifiedGlassSurface from "@/components/SimplifiedGlassSurface"
 
 /* ─────────────────────────── types ─────────────────────────── */
@@ -402,7 +404,7 @@ const sections: DocSection[] = [
                 { step: "1", title: "Upload & Validation", desc: "Files are uploaded to the FastAPI backend and validated for completeness. Folder structure is preserved for batch processing." },
                 { step: "2", title: "HPC Transfer", desc: "Files are securely transferred via SSH to Northeastern University's HPC cluster (explorer.northeastern.edu)." },
                 { step: "3", title: "Ensemble Generation", desc: "GPU-accelerated AllosMod molecular dynamics generates ~995 conformational frames per structure." },
-                { step: "4", title: "Alignment & GEF Analysis", desc: "VMD-based trajectory alignment followed by parallel GEF computation using a 3×3 matrix approach. Runtime: 4–6 hours (optimized from 30+ hours)." },
+                { step: "4", title: "Alignment & GEF Analysis", desc: "The workflow aligns the structures and then runs the GEF surface analysis. GEF often takes the most time." },
                 { step: "5", title: "Results & Notification", desc: "Email notification with download links for envelope graphs, statistical analysis, and comprehensive output files." },
               ].map((item) => (
                 <div key={item.step} className="flex gap-4 items-start">
@@ -420,6 +422,16 @@ const sections: DocSection[] = [
         ),
       },
       {
+        id: "pipeline-runtime",
+        title: "How long will a job take?",
+        content: (
+          <div className="space-y-3 text-sm leading-relaxed text-black/75">
+            <p>The GlycoShield workflow is designed as a faster alternative to conventional molecular dynamics (MD) studies that can take several weeks. It uses an ensemble of structures to estimate accessibility, so the outputs answer a particular structural question and do not describe all of the dynamics a longer MD study could capture.</p>
+            <p>Allow for a day or longer for some jobs. GEF surface analysis is often the longest step, and the total time varies with the inputs and the compute queue. A completed example, when available, can be viewed without waiting for a new run.</p>
+          </div>
+        ),
+      },
+      {
         id: "pipeline-infrastructure",
         title: "Infrastructure",
         content: (
@@ -427,7 +439,7 @@ const sections: DocSection[] = [
             <div className="p-4 bg-gradient-to-br from-white/60 to-white/40 border border-black/5 rounded-xl">
               <h5 className="font-medium text-black/80 mb-2 text-sm">Frontend</h5>
               <ul className="space-y-1.5 text-sm text-black/60">
-                <li className="flex items-start gap-2"><span className="text-[#F59E0B]">•</span> Next.js 14 with React 18</li>
+                <li className="flex items-start gap-2"><span className="text-[#F59E0B]">•</span> Next.js with React</li>
                 <li className="flex items-start gap-2"><span className="text-[#F59E0B]">•</span> TypeScript for type safety</li>
                 <li className="flex items-start gap-2"><span className="text-[#F59E0B]">•</span> Glassmorphism UI with Framer Motion</li>
                 <li className="flex items-start gap-2"><span className="text-[#F59E0B]">•</span> Deployed on Render.com</li>
@@ -484,10 +496,57 @@ const sections: DocSection[] = [
               </li>
               <li className="flex items-start gap-3 text-black/70">
                 <div className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0 bg-[#F59E0B]" />
-                <span><span className="font-medium text-black/80">Completion</span> — notification with download links for all output files</span>
+                <span><span className="font-medium text-black/80">Completion</span> — notification with a link to the results</span>
               </li>
             </ul>
           </div>
+        ),
+      },
+    ],
+  },
+  {
+    id: "results",
+    title: "How to read your results",
+    icon: <FileIcon />,
+    color: "#60479b",
+    description: "Use the final files to understand what the pipeline produced and what the results can tell you.",
+    subsections: [
+      {
+        id: "results-examples",
+        title: "Start with a completed example",
+        content: (
+          <div className="space-y-3 text-sm leading-relaxed text-black/75">
+            <p>When a completed example is available, open its results and follow the walkthrough below. Viewing results does not start a job or require any uploads.</p>
+            <ul className="space-y-2">
+              {(Object.keys(EXAMPLE_RESULTS) as ExampleResultId[]).map((example) => (
+                <li key={example} className="flex flex-wrap justify-between gap-x-4 gap-y-1 rounded-xl border border-black/10 bg-white/60 px-4 py-3">
+                  <span className="font-semibold">{EXAMPLE_RESULTS[example].title} <span className="font-normal text-black/65">· {EXAMPLE_RESULTS[example].tool}</span></span>
+                  <ExampleResultsLink example={example} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ),
+      },
+      {
+        id: "results-glycoshield",
+        title: "Walk through the GlycoShield output",
+        content: (
+          <ol className="list-decimal space-y-4 pl-5 text-sm leading-relaxed text-black/75">
+            <li><strong>Orient yourself in the aligned structure.</strong> Open <code>aligned_combined.pdb</code> in the model viewer. This is the aligned structural output and a reference for locating chains or residues listed elsewhere.</li>
+            <li><strong>Compare the GEF views.</strong> Open a GEF image and read its legend and panel labels first. In the CSV, check the headers for the chain or residue identifiers and score columns. Use both identifiers where residues are numbered separately for each chain. The GEF PDB places the corresponding results in a structural view. Use the run’s legend for the scale and score direction; don’t assume colors mean the same thing across images.</li>
+            <li><strong>Check the network and additional analyses.</strong> The network images show relationships between sites. Read their legend, then use the companion CSVs to identify the corresponding entries and their reported values. Review any additional CSVs alongside their images; those are separate outputs from the GEF scores.</li>
+            <li><strong>Review the final log if something looks incomplete.</strong> Look for completion messages, warnings, or failed stages. Missing output is not a zero score. These files report modeled quantities, not experimental measurements.</li>
+          </ol>
+        ),
+      },
+      {
+        id: "results-vasco",
+        title: "Read the VASCO output",
+        content: (
+          <p className="text-sm leading-relaxed text-black/75">
+            Open the predictions table first. Use the chain and residue labels to match rows to the corresponding antibody or antigen structure, and read the confidence legend before comparing the table with the visualization. Treat the output as a model prediction, not confirmation of binding.
+          </p>
         ),
       },
     ],
@@ -672,20 +731,22 @@ function MobileSectionSelector({
   onChange: (id: string) => void
 }) {
   return (
-    <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {sections.map((s) => (
         <button
           key={s.id}
+          type="button"
+          aria-pressed={activeId === s.id}
           onClick={() => onChange(s.id)}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 flex-shrink-0 cursor-pointer ${
+          className={`flex min-h-11 items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium transition-colors ${
             activeId === s.id
-              ? "bg-white/70 shadow-sm text-black/80"
-              : "bg-white/30 text-black/40 hover:bg-white/50"
+              ? "bg-white shadow-sm text-[#49357f]"
+              : "bg-white/45 text-black/70 hover:bg-white/70"
           }`}
           style={{ fontFamily: "var(--font-geist-sans), sans-serif" }}
         >
           <div
-            className="w-5 h-5 rounded-md flex items-center justify-center"
+            className="flex size-5 shrink-0 items-center justify-center rounded-md"
             style={{ backgroundColor: activeId === s.id ? s.color : "transparent", color: activeId === s.id ? "white" : "rgba(0,0,0,0.3)" }}
           >
             {s.icon}
@@ -706,20 +767,38 @@ export default function DocumentationPage() {
 
   const activeSection = sections.find((s) => s.id === activeSectionId) || sections[0]
 
-  const handleSectionClick = (sectionId: string) => {
-    const section = sections.find((s) => s.id === sectionId)
-    if (section) {
-      setActiveSectionId(sectionId)
-      setActiveSubId(section.subsections[0].id)
-      contentRef.current?.scrollTo({ top: 0, behavior: "smooth" })
-    }
-  }
+  const [destination, setDestination] = useState<{ id: string; sectionId: string } | null>(null)
 
-  const handleSubClick = (subId: string) => {
-    setActiveSubId(subId)
-    const el = document.getElementById(subId)
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" })
+  useEffect(() => {
+    const syncLocation = () => {
+      const id = window.location.hash.slice(1)
+      const section = sections.find((entry) =>
+        entry.id === id || entry.subsections.some((sub) => sub.id === id)
+      ) ?? sections[0]
+      const sub = section.subsections.find((entry) => entry.id === id)
+      setActiveSectionId(section.id)
+      setActiveSubId(sub?.id ?? section.subsections[0].id)
+      setDestination({ id: sub?.id ?? section.id, sectionId: section.id })
+    }
+    syncLocation()
+    window.addEventListener("hashchange", syncLocation)
+    return () => window.removeEventListener("hashchange", syncLocation)
+  }, [])
+
+  useEffect(() => {
+    if (destination?.sectionId !== activeSectionId) return
+    if (destination.id === activeSectionId) {
+      contentRef.current?.scrollTo({ top: 0 })
+    } else {
+      document.getElementById(destination.id)?.scrollIntoView({ block: "start" })
+    }
+  }, [destination, activeSectionId])
+
+  const navigateTo = (id: string) => {
+    if (window.location.hash !== `#${id}`) {
+      window.location.hash = id
+    } else {
+      setDestination({ id, sectionId: activeSectionId })
     }
   }
 
@@ -746,12 +825,10 @@ export default function DocumentationPage() {
     return () => container.removeEventListener("scroll", handleScroll)
   }, [activeSection])
 
-  const scrollToForm = () => {}
-
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-[#F5F4F9] via-[#E8E3F0] to-[#DDD4E8]">
       {/* Header */}
-      <Header onScrollToForm={scrollToForm} />
+      <Header />
 
       {/* Main Layout */}
       <div className="pt-28 pb-16 px-4 md:px-8">
@@ -768,7 +845,7 @@ export default function DocumentationPage() {
               className="text-base text-black/40 max-w-2xl"
               style={{ fontFamily: "var(--font-geist-sans), sans-serif" }}
             >
-              Everything you need to know about the GLACIER platform — tools, input files, pipeline, and getting started guides.
+              Find input requirements, learn how jobs run, and walk through your results.
             </p>
           </div>
 
@@ -777,7 +854,7 @@ export default function DocumentationPage() {
             <MobileSectionSelector
               sections={sections}
               activeId={activeSectionId}
-              onChange={handleSectionClick}
+              onChange={navigateTo}
             />
           </div>
 
@@ -800,8 +877,8 @@ export default function DocumentationPage() {
                         section={section}
                         isActive={activeSectionId === section.id}
                         activeSubId={activeSubId}
-                        onClickSection={() => handleSectionClick(section.id)}
-                        onClickSub={handleSubClick}
+                        onClickSection={() => navigateTo(section.id)}
+                        onClickSub={navigateTo}
                       />
                     ))}
                   </div>
@@ -814,11 +891,11 @@ export default function DocumentationPage() {
               <SimplifiedGlassSurface borderRadius={24} blur={20} opacity={0.7} className="w-full">
                 <div
                   ref={contentRef}
-                  className="w-full max-h-[calc(100vh-12rem)] overflow-y-auto"
+                  className="w-full max-h-[calc(100dvh-12rem)] overflow-y-auto"
                 >
                   <div className="p-6 md:p-8">
                     {/* Section Header */}
-                    <div className="flex items-center gap-3 mb-2">
+                    <div id={activeSection.id} className="scroll-mt-24 flex items-center gap-3 mb-2">
                       <div
                         className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg"
                         style={{ backgroundColor: activeSection.color }}
