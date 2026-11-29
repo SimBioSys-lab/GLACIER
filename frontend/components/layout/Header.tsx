@@ -1,92 +1,54 @@
 "use client"
 
-import React, { useState } from "react"
 import Link from "next/link"
-import SimplifiedGlassSurface from '../SimplifiedGlassSurface'
+import { usePathname } from "next/navigation"
+import { BookOpen } from "lucide-react"
 
-interface HeaderProps {
-  onScrollToForm: () => void
-}
+const fullName = "Glycoconjugate Laboratory for Analysis & Computational Infrastructure for Enabling Research"
 
-export default function Header({ onScrollToForm }: HeaderProps) {
-  const [isHovered, setIsHovered] = useState(false)
+export default function Header() {
+  const isDocumentation = usePathname() === "/documentation"
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
-      <div className="flex justify-center pt-6 px-4">
-        <SimplifiedGlassSurface
-          borderRadius={50}
-          blur={10}
-          opacity={0.5}
-          className="pointer-events-auto max-w-7xl w-[85%]"
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-4 sm:px-6 sm:pt-5">
+      <nav
+        aria-label="Main"
+        className="pointer-events-auto mx-auto grid w-full max-w-[54rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border border-white/80 bg-[#fbf9fe]/95 px-2 py-1.5 shadow-[0_6px_22px_rgba(44,31,68,0.12)] backdrop-blur-md md:grid-cols-[10rem_minmax(0,1fr)_10rem] md:px-3 [@media(prefers-reduced-transparency:reduce)]:bg-[#fbf9fe] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
+      >
+        <span className="hidden flex-col justify-center border-r border-[#ddd5ea] py-0.5 pl-2 leading-tight md:flex">
+          <span className="text-[11px] text-[#625870]">An initiative by</span>
+          <span className="text-sm font-semibold text-[#2b2039]">SimBioSys Lab</span>
+        </span>
+        <Link
+          href="/"
+          aria-label={`GLACIER home: ${fullName}`}
+          className="group relative inline-flex min-h-11 w-full items-center rounded-lg px-2 text-[#21192b] focus-visible:outline-2 focus-visible:outline-[#60479b] md:justify-center md:px-3"
         >
-          {/* Reduced padding (py-2) for a slimmer look */}
-          <div className="grid grid-cols-3 items-center px-8 py-2 w-full">
-            
-            {/* LEFT: Anchor Text */}
-            <div className="flex justify-start">
-               <div className="flex flex-col leading-none">
-                  <span className="text-[9px] uppercase tracking-[0.15em] text-black/40 font-sans font-semibold mb-1">
-                    Initiative By
-                  </span>
-                  <span className="text-xs font-mono text-black/70">
-                    SimBioSys
-                  </span>
-               </div>
-            </div>
-
-            {/* CENTER: The Hero Interaction */}
-            <div className="flex justify-center">
-              <Link href="/">
-                <div 
-                  className="relative flex flex-col items-center justify-center cursor-pointer min-w-[300px]"
-                  onMouseEnter={() => setIsHovered(true)}
-                  onMouseLeave={() => setIsHovered(false)}
-                >
-                  <div className="text-center relative">
-                    {isHovered ? (
-                      <h5 
-                        className="text-l font-mono text-black/70 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap transition-opacity duration-300"
-                        style={{ 
-                          fontFamily: 'var(--font-nothing), monospace',
-                          opacity: isHovered ? 1 : 0
-                        }}
-                      >
-                        Glycoconjugate Laboratory for Analysis & Computational Infrastructure for Enabling Research
-                      </h5>
-                    ) : (
-                      <h1 
-                        className="text-2xl font-mono text-black transition-opacity duration-300" 
-                        style={{ 
-                          fontFamily: 'var(--font-nothing), monospace',
-                          opacity: isHovered ? 0 : 1
-                        }}
-                      >
-                        GLACIER
-                      </h1>
-                    )}
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            {/* RIGHT: Documentation Link */}
-            <div className="flex justify-end">
-              <Link
-                href="/documentation"
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium text-black/50 hover:text-black/80 hover:bg-white/30 transition-all duration-200 cursor-pointer"
-                style={{ fontFamily: 'var(--font-geist-sans), sans-serif' }}
-              >
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-                Docs
-              </Link>
-            </div>
-
-          </div>
-        </SimplifiedGlassSurface>
-      </div>
+          <span
+            aria-hidden="true"
+            className="text-xl motion-safe:transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0 md:text-2xl"
+            style={{ fontFamily: "var(--font-nothing), monospace" }}
+          >
+            GLACIER
+          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-2 top-1/2 -translate-y-1/2 text-[10px] font-medium leading-tight opacity-0 motion-safe:transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 max-[359px]:inset-x-1 md:inset-x-3 md:text-center md:text-xs md:text-balance"
+          >
+            {fullName}
+          </span>
+        </Link>
+        <Link
+          href="/documentation"
+          aria-current={isDocumentation ? "page" : undefined}
+          className={`inline-flex min-h-11 items-center justify-self-end gap-2 whitespace-nowrap rounded-xl px-3 text-sm font-semibold text-[#49357f] motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-[#60479b] max-[359px]:gap-1.5 max-[359px]:px-2 max-[359px]:text-xs ${
+            isDocumentation ? "bg-[#e5dbf6]" : "bg-[#f1ebfa] hover:bg-[#e5dbf6]"
+          }`}
+        >
+          <BookOpen aria-hidden="true" className="size-4 shrink-0" />
+          Documentation
+        </Link>
+      </nav>
     </header>
   )
 }

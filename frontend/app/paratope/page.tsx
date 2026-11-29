@@ -46,7 +46,7 @@ export default function ParatopePage() {
   return (
     <div className="relative min-h-screen text-[#1A1A1A] font-sans bg-gradient-to-br from-[#F5F4F9] via-[#E8E3F0] to-[#DDD4E8]">
       {/* Floating Header - Same as other pages */}
-      <Header onScrollToForm={() => formSectionRef.current?.scrollIntoView({ behavior: "smooth" })} />
+      <Header />
 
       {/* Main Content Container with top spacing */}
       <main className="relative pt-32">

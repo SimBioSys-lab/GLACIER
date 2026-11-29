@@ -1,5 +1,6 @@
 'use client'
 
+import Link from "next/link"
 import { CheckCircle, AlertCircle, X, Clock, Copy, Check } from 'lucide-react'
 import { useState } from 'react'
 
@@ -145,6 +146,9 @@ export function ParatopeSubmissionStatus({
               Results URL is being generated... Please check your email for the link.
             </p>
           )}
+          <Link href="/documentation#results-vasco" className="mt-3 inline-block text-sm font-semibold text-[#523b8e] underline underline-offset-4">
+            How to read your results
+          </Link>
         </div>
 
         <div className="mb-6 p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200">

@@ -104,9 +104,11 @@ const MultiStepForm = forwardRef<HTMLDivElement, MultiStepFormProps>(
                 {/* Navigation Buttons */}
                 <div className="flex justify-between mt-12">
                   <Button
+                    type="button"
                     variant="outline"
+                    aria-label="Previous: upload files"
                     onClick={prevStep}
-                    disabled={currentStep === 1}
+                    disabled={currentStep === 1 || isSubmitting}
                     className="bg-[#1A1A1A]/10 border border-[#1A1A1A]/20 text-[#1A1A1A] hover:bg-[#1A1A1A]/20 disabled:opacity-50 px-6 py-3"
                   >
                     <ChevronLeft className="w-4 h-4 mr-2" />
@@ -115,6 +117,7 @@ const MultiStepForm = forwardRef<HTMLDivElement, MultiStepFormProps>(
 
                   {currentStep < 2 ? (
                     <Button
+                      type="button"
                       onClick={nextStep}
                       disabled={!canProceedToNextStep()}
                       className="bg-[#1A1A1A] text-white hover:bg-[#1A1A1A]/90 px-6 py-3 disabled:opacity-50"
@@ -131,6 +134,7 @@ const MultiStepForm = forwardRef<HTMLDivElement, MultiStepFormProps>(
                     </Button>
                   ) : (
                     <Button
+                      type="button"
                       onClick={handleSubmit}
                       disabled={isSubmitting || folderConfigs.length === 0}
                       className="px-12 py-4 bg-[#1A1A1A] hover:bg-[#1A1A1A]/90 text-white rounded-lg font-medium transition-all duration-300 shadow-lg disabled:opacity-50"
